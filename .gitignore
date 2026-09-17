@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment files — NEVER commit secrets
+.env
+.env.local
+.env.production
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Data files — exclude user messages from git history
+server/data/messages.json
+server/data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

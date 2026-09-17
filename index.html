@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balayogesh V | AI-Assist Developer</title>
+    <meta name="description" content="Portfolio of Balayogesh V — AI-Assist Developer passionate about artificial intelligence, machine learning, and Python. Explore my projects, skills, and certifications.">
+    <meta name="keywords" content="Balayogesh, AI Developer, Machine Learning, Python, Portfolio, MCA">
+    <meta name="author" content="Balayogesh V">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Balayogesh V | AI-Assist Developer">
+    <meta property="og:description" content="A curious developer passionate about AI, machine learning, Python and modern technology.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== CANVAS BACKGROUND ===== -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ===== CURSOR ===== -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursor-follower"></div>
+
+<!-- ===== LOADER ===== -->
+<div class="loader" id="loader">
+    <div class="loader-inner">
+        <div class="loader-logo">B<span>V</span></div>
+        <div class="loader-bar"><div class="loader-progress" id="loader-progress"></div></div>
+    </div>
+</div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="navbar">
+    <div class="nav-container">
+        <a href="#home" class="logo">B<span>V</span></a>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#certifications" class="nav-link">Certifications</a></li>
+            <li><a href="#education" class="nav-link">Education</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobile-menu">
+    <ul>
+        <li><a href="#home" class="mob-link">Home</a></li>
+        <li><a href="#about" class="mob-link">About</a></li>
+        <li><a href="#skills" class="mob-link">Skills</a></li>
+        <li><a href="#projects" class="mob-link">Projects</a></li>
+        <li><a href="#certifications" class="mob-link">Certifications</a></li>
+        <li><a href="#education" class="mob-link">Education</a></li>
+        <li><a href="#contact" class="mob-link">Contact</a></li>
+    </ul>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+    <div class="hero-bg-glow"></div>
+
+    <div class="hero-content">
+        <div class="hero-badge reveal-up">
+            <span class="badge-dot"></span>
+            Available for opportunities
+        </div>
+
+        <p class="hero-small reveal-up" style="--delay:0.1s">Hello, I'm</p>
+
+        <h1 class="hero-name reveal-up" style="--delay:0.2s">
+            Balayogesh <span class="gradient-text">V</span>
+        </h1>
+
+        <div class="typewriter-wrapper reveal-up" style="--delay:0.3s">
+            <span id="typewriter"></span><span class="caret">|</span>
+        </div>
+
+        <p class="hero-desc reveal-up" style="--delay:0.4s">
+            A curious developer passionate about <strong>AI</strong>, <strong>machine learning</strong>,
+            Python and modern technology. I enjoy using AI tools to build, troubleshoot
+            and improve real-world solutions.
+        </p>
+
+        <div class="hero-buttons reveal-up" style="--delay:0.5s">
+            <a href="#projects" class="btn btn-primary">
+                <span>View My Projects</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            <a href="mailto:balayogrsh077@gmail.com" class="btn btn-ghost">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+                Email Me
+            </a>
+        </div>
+
+        <div class="hero-stats reveal-up" style="--delay:0.6s">
+            <div class="stat">
+                <strong>2+</strong>
+                <span>Projects Built</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <strong>4+</strong>
+                <span>Certifications</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <strong>8.1</strong>
+                <span>Current CGPA</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <div class="scroll-mouse">
+            <div class="scroll-wheel"></div>
+        </div>
+        <span>Scroll to explore</span>
+    </div>
+</section>
+
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+    <div class="section-title reveal-up">
+        <small>About Me</small>
+        <h2>Who I Am</h2>
+        <div class="title-line"></div>
+    </div>
+
+    <div class="about-grid">
+        <div class="about-left reveal-left">
+            <div class="about-image-wrapper">
+                <div class="about-image-placeholder">
+                    <div class="avatar-initials">BV</div>
+                    <div class="avatar-ring"></div>
+                    <div class="avatar-ring-2"></div>
+                </div>
+                <div class="about-social-float">
+                    <a href="https://www.linkedin.com/in/balayogesh-v-4b18b231b" target="_blank" class="social-btn" title="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="https://github.com/Balayogesh29" target="_blank" class="social-btn" title="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    </a>
+                    <a href="mailto:balayogrsh077@gmail.com" class="social-btn" title="Email">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-right reveal-right">
+            <div class="about-card">
+                <div class="about-card-header">
+                    <div class="card-icon">&#129302;</div>
+                    <h3>AI-Assist Developer</h3>
+                </div>
+                <p>
+                    I'm a driven and curious individual with a strong interest
+                    in artificial intelligence and a growing focus on becoming
+                    an AI-assist developer.
+                </p>
+                <p>
+                    I enjoy learning new technologies, experimenting with
+                    AI tools and applying what I learn to real-world projects.
+                    My current interests include AI, machine learning, Python
+                    programming and web development.
+                </p>
+            </div>
+
+            <div class="about-info">
+                <div class="info-box">
+                    <span>&#128205; Location</span>
+                    <strong>Chennai &amp; Coimbatore, India</strong>
+                </div>
+                <div class="info-box">
+                    <span>&#128188; Role</span>
+                    <strong>AI-Assist Developer</strong>
+                </div>
+                <div class="info-box">
+                    <span>&#127919; Focus</span>
+                    <strong>AI &amp; Machine Learning</strong>
+                </div>
+                <div class="info-box">
+                    <span>&#127891; Degree</span>
+                    <strong>MCA &mdash; Pursuing</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+    <div class="section-title reveal-up">
+        <small>My Expertise</small>
+        <h2>Skills</h2>
+        <div class="title-line"></div>
+    </div>
+
+    <div class="skills-container">
+
+        <div class="skill-box reveal-up" style="--delay:0s">
+            <div class="skill-icon">&#9889;</div>
+            <h3>Technical Skills</h3>
+            <div class="skill-tags">
+                <span class="tag">Python</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">PHP</span>
+                <span class="tag">AI Tools</span>
+                <span class="tag">Machine Learning</span>
+            </div>
+        </div>
+
+        <div class="skill-box reveal-up" style="--delay:0.1s">
+            <div class="skill-icon">&#129302;</div>
+            <h3>AI &amp; Development</h3>
+            <div class="skill-tags">
+                <span class="tag">AI-Assisted Development</span>
+                <span class="tag">Debugging</span>
+                <span class="tag">AI Research</span>
+                <span class="tag">Problem Solving</span>
+                <span class="tag">Prompt Engineering</span>
+            </div>
+        </div>
+
+        <div class="skill-box reveal-up" style="--delay:0.2s">
+            <div class="skill-icon">&#127775;</div>
+            <h3>Soft Skills</h3>
+            <div class="skill-tags">
+                <span class="tag">Communication</span>
+                <span class="tag">Team Collaboration</span>
+                <span class="tag">Analytical Thinking</span>
+                <span class="tag">Design Thinking</span>
+                <span class="tag">Time Management</span>
+            </div>
+        </div>
+
+        <div class="skill-box reveal-up" style="--delay:0.3s">
+            <div class="skill-icon">&#128218;</div>
+            <h3>Learning Interests</h3>
+            <div class="skill-tags">
+                <span class="tag">Artificial Intelligence</span>
+                <span class="tag">Machine Learning</span>
+                <span class="tag">Data Science</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">Deep Learning</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+    <div class="section-title reveal-up">
+        <small>My Work</small>
+        <h2>Projects</h2>
+        <div class="title-line"></div>
+    </div>
+
+    <div class="projects-grid">
+
+        <div class="project-card reveal-up" style="--delay:0s">
+            <div class="project-glow"></div>
+            <div class="project-header">
+                <div class="project-number">PROJECT 01</div>
+                <div class="project-badges">
+                    <span class="badge">AI</span>
+                    <span class="badge">Python</span>
+                </div>
+            </div>
+            <h3>GitWise AI</h3>
+            <p>
+                An AI-assisted tool concept designed to help developers
+                understand and manage their GitHub repositories more
+                efficiently using intelligent analysis and suggestions.
+            </p>
+            <div class="project-footer">
+                <a href="https://github.com/Balayogesh29/cryptocash" target="_blank" class="project-link">
+                    View on GitHub
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <div class="project-tech">
+                    <span>&#128013; Python</span>
+                    <span>&#129302; AI</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card reveal-up" style="--delay:0.15s">
+            <div class="project-glow"></div>
+            <div class="project-header">
+                <div class="project-number">PROJECT 02</div>
+                <div class="project-badges">
+                    <span class="badge">Web App</span>
+                    <span class="badge">PHP</span>
+                </div>
+            </div>
+            <h3>Lost &amp; Found Management System</h3>
+            <p>
+                A web-based application designed to help report,
+                track and match lost and found items within a campus
+                or community environment using a clean PHP backend.
+            </p>
+            <div class="project-footer">
+                <a href="#" class="project-link">
+                    Project Details
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <div class="project-tech">
+                    <span>&#127760; PHP</span>
+                    <span>&#128452; DB</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ===== CERTIFICATIONS ===== -->
+<section id="certifications">
+    <div class="section-title reveal-up">
+        <small>Learning Journey</small>
+        <h2>Certifications</h2>
+        <div class="title-line"></div>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item reveal-left" style="--delay:0s">
+            <div class="tl-dot">
+                <div class="tl-dot-inner"></div>
+            </div>
+            <div class="tl-content">
+                <div class="tl-badge">Jan 2026</div>
+                <h3>Introduction to Modern AI</h3>
+                <p>Cisco Networking Academy</p>
+                <p class="tl-desc">Learned foundational concepts of modern artificial intelligence including neural networks, LLMs, and AI ethics.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal-left" style="--delay:0.1s">
+            <div class="tl-dot">
+                <div class="tl-dot-inner"></div>
+            </div>
+            <div class="tl-content">
+                <div class="tl-badge">Feb 2026</div>
+                <h3>Introduction to Data Science</h3>
+                <p>Cisco Networking Academy</p>
+                <p class="tl-desc">Explored data science fundamentals including data analysis, visualization, and Python libraries.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal-left" style="--delay:0.2s">
+            <div class="tl-dot">
+                <div class="tl-dot-inner"></div>
+            </div>
+            <div class="tl-content">
+                <div class="tl-badge">2025</div>
+                <h3>Life &amp; Employability Skills</h3>
+                <p>MB Dost &mdash; FutureX Programme, Magic Bus India Foundation</p>
+                <p class="tl-desc">Developed essential professional and interpersonal skills through the FutureX employability programme.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal-left" style="--delay:0.3s">
+            <div class="tl-dot">
+                <div class="tl-dot-inner"></div>
+            </div>
+            <div class="tl-content">
+                <div class="tl-badge">2025</div>
+                <h3>MongoDB Database Administration Path</h3>
+                <p>SmartBridge &mdash; Self-paced</p>
+                <p class="tl-desc">Completed the MongoDB DBA path covering database design, indexing, aggregation, and administration.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ===== EDUCATION ===== -->
+<section id="education">
+    <div class="section-title reveal-up">
+        <small>Academic Background</small>
+        <h2>Education</h2>
+        <div class="title-line"></div>
+    </div>
+
+    <div class="education-grid">
+
+        <div class="education-card reveal-up" style="--delay:0s">
+            <div class="edu-icon">&#127891;</div>
+            <div class="year current">Currently Pursuing</div>
+            <h3>Master of Computer Applications</h3>
+            <p class="edu-institute">Dr. G.R. Damodaran College of Science</p>
+            <div class="cgpa-bar">
+                <div class="cgpa-label">CGPA <strong>8.1</strong> / 10</div>
+                <div class="cgpa-track"><div class="cgpa-fill" style="--pct: 81%"></div></div>
+            </div>
+        </div>
+
+        <div class="education-card reveal-up" style="--delay:0.1s">
+            <div class="edu-icon">&#128218;</div>
+            <div class="year">2025</div>
+            <h3>Bachelor of Science</h3>
+            <p class="edu-stream">Computer Science</p>
+            <p class="edu-institute">Agurchand Manmull Jain College</p>
+            <div class="cgpa-bar">
+                <div class="cgpa-label">CGPA <strong>7.1</strong> / 10</div>
+                <div class="cgpa-track"><div class="cgpa-fill" style="--pct: 71%"></div></div>
+            </div>
+        </div>
+
+        <div class="education-card reveal-up" style="--delay:0.2s">
+            <div class="edu-icon">&#127979;</div>
+            <div class="year">2022</div>
+            <h3>Higher Secondary Education</h3>
+            <p class="edu-institute">RMK Matriculation Higher Secondary School</p>
+            <div class="cgpa-bar">
+                <div class="cgpa-label">CGPA <strong>7.8</strong> / 10</div>
+                <div class="cgpa-track"><div class="cgpa-fill" style="--pct: 78%"></div></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+    <div class="section-title reveal-up">
+        <small>Get In Touch</small>
+        <h2>Let's Connect</h2>
+        <div class="title-line"></div>
+    </div>
+
+    <div class="contact-wrapper">
+        <div class="contact-left reveal-left">
+            <h3>Open to Opportunities</h3>
+            <p>
+                Interested in AI, machine learning, software development,
+                or building something interesting together?
+                Feel free to connect with me &mdash; I'd love to hear from you.
+            </p>
+            <div class="contact-cards">
+                <a href="mailto:balayogrsh077@gmail.com" class="contact-card">
+                    <div class="contact-card-icon">&#9993;&#65039;</div>
+                    <div>
+                        <span>Email</span>
+                        <strong>balayogrsh077@gmail.com</strong>
+                    </div>
+                </a>
+                <a href="tel:9360000837" class="contact-card">
+                    <div class="contact-card-icon">&#128222;</div>
+                    <div>
+                        <span>Phone</span>
+                        <strong>+91 9360000837</strong>
+                    </div>
+                </a>
+                <a href="https://www.linkedin.com/in/balayogesh-v-4b18b231b" target="_blank" class="contact-card">
+                    <div class="contact-card-icon">&#128188;</div>
+                    <div>
+                        <span>LinkedIn</span>
+                        <strong>balayogesh-v</strong>
+                    </div>
+                </a>
+                <a href="https://github.com/Balayogesh29" target="_blank" class="contact-card">
+                    <div class="contact-card-icon">&#128008;</div>
+                    <div>
+                        <span>GitHub</span>
+                        <strong>Balayogesh29</strong>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="contact-right reveal-right">
+            <form class="contact-form" id="contact-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="Let's collaborate...">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="form-submit">
+                    <span>Send Message</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2 15 22 11 13 2 9z"/></svg>
+                </button>
+                <p class="form-note" id="form-message"></p>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-logo">B<span>V</span></div>
+        <p>Designed &amp; Built by <strong>Balayogesh V</strong></p>
+        <p class="footer-copy">&copy; <span id="year"></span> Balayogesh V. All Rights Reserved.</p>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/balayogesh-v-4b18b231b" target="_blank">LinkedIn</a>
+            <a href="https://github.com/Balayogesh29" target="_blank">GitHub</a>
+            <a href="mailto:balayogrsh077@gmail.com">Email</a>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+</body>
+</html>

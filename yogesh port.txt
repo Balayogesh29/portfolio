@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Balayogesh V | AI-Assist Developer</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #080808;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(8, 8, 8, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #222;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .logo span {
+            color: #00e5ff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #aaa;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00e5ff;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 25px 50px;
+
+            background:
+                radial-gradient(circle at 50% 40%, #12343b 0%, #080808 45%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-small {
+            color: #00e5ff;
+            font-size: 15px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 8vw, 90px);
+            line-height: 1;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #00e5ff;
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 4vw, 32px);
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #999;
+            font-size: 16px;
+        }
+
+        .hero-buttons {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #00e5ff;
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.25);
+        }
+
+        .btn-secondary {
+            border: 1px solid #444;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            border-color: #00e5ff;
+            color: #00e5ff;
+        }
+
+        /* ================= GENERAL ================= */
+
+        section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 100px 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title small {
+            color: #00e5ff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            margin-top: 8px;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-card {
+            border: 1px solid #292929;
+            border-radius: 20px;
+            padding: 35px;
+            background: #101010;
+        }
+
+        .about-card h3 {
+            color: #00e5ff;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            color: #aaa;
+        }
+
+        .about-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .info-box {
+            background: #151515;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .info-box span {
+            display: block;
+            color: #777;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .info-box strong {
+            font-size: 14px;
+        }
+
+        /* ================= SKILLS ================= */
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .skill-box {
+            background: #101010;
+            border: 1px solid #242424;
+            padding: 25px;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-5px);
+            border-color: #00e5ff;
+        }
+
+        .skill-box h3 {
+            margin-bottom: 15px;
+            color: #00e5ff;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: #1b1b1b;
+            border: 1px solid #333;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        /* ================= PROJECTS ================= */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            background: #101010;
+            border: 1px solid #292929;
+            border-radius: 20px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: #00e5ff;
+        }
+
+        .project-number {
+            font-size: 14px;
+            color: #00e5ff;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .project-link {
+            color: #00e5ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ================= CERTIFICATIONS ================= */
+
+        .timeline {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            border-left: 2px solid #00e5ff;
+            padding: 0 0 35px 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #00e5ff;
+            border-radius: 50%;
+            left: -6px;
+            top: 5px;
+        }
+
+        .timeline-item h3 {
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            color: #999;
+        }
+
+        /* ================= EDUCATION ================= */
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .education-card {
+            background: #101010;
+            border: 1px solid #292929;
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+        .education-card .year {
+            color: #00e5ff;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .education-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .education-card p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact-container {
+            text-align: center;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .contact-container p {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-link {
+            border: 1px solid #333;
+            padding: 13px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover {
+            border-color: #00e5ff;
+            color: #00e5ff;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            border-top: 1px solid #222;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .about-grid,
+            .skills-container,
+            .projects-grid,
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 52px;
+            }
+
+            .section-title h2 {
+                font-size: 34px;
+            }
+
+            section {
+                padding: 75px 20px;
+            }
+
+            .about-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav>
+    <div class="nav-container">
+
+        <div class="logo">
+            B<span>V</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </div>
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-small">
+            Hello, I'm
+        </div>
+
+        <h1>
+            Balayogesh <span>V</span>
+        </h1>
+
+        <h2>
+            AI-Assist Developer
+        </h2>
+
+        <p>
+            A curious developer passionate about AI, machine learning,
+            Python and modern technology. I enjoy using AI tools to
+            build, troubleshoot and improve real-world solutions.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#projects" class="btn btn-primary">
+                View My Projects
+            </a>
+
+            <a href="#contact" class="btn btn-secondary">
+                Contact Me
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+    <div class="section-title">
+        <small>About Me</small>
+        <h2>Who I Am</h2>
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-card">
+
+            <h3>AI-Assist Developer</h3>
+
+            <p>
+                I'm a driven and curious individual with a strong interest
+                in artificial intelligence and a growing focus on becoming
+                an AI-assist developer.
+            </p>
+
+            <br>
+
+            <p>
+                I enjoy learning new technologies, experimenting with
+                AI tools and applying what I learn to real-world projects.
+            </p>
+
+        </div>
+
+        <div>
+
+            <p style="color:#aaa;">
+                My current interests include artificial intelligence,
+                machine learning, Python programming and web development.
+                I focus on learning continuously and solving problems
+                efficiently using modern development tools.
+            </p>
+
+            <div class="about-info">
+
+                <div class="info-box">
+                    <span>Location</span>
+                    <strong>Chennai & Coimbatore, India</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Role</span>
+                    <strong>AI-Assist Developer</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Focus</span>
+                    <strong>AI & Machine Learning</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Degree</span>
+                    <strong>MCA — Pursuing</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+
+<section id="skills">
+
+    <div class="section-title">
+        <small>My Expertise</small>
+        <h2>Skills</h2>
+    </div>
+
+    <div class="skills-container">
+
+        <div class="skill-box">
+
+            <h3>Technical Skills</h3>
+
+            <div class="skill-tags">
+
+                <span class="tag">Python</span>
+                <span class="tag">HTML</span>
+                <span class="tag">PHP</span>
+                <span class="tag">AI Tools</span>
+                <span class="tag">Machine Learning</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="skill-box">
+
+            <h3>AI & Development</h3>
+
+            <div class="skill-tags">
+
+                <span class="tag">AI-Assisted Development</span>
+                <span class="tag">Debugging</span>
+                <span class="tag">AI Research</span>
+                <span class="tag">Problem Solving</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="skill-box">
+
+            <h3>Soft Skills</h3>
+
+            <div class="skill-tags">
+
+                <span class="tag">Communication</span>
+                <span class="tag">Team Collaboration</span>
+                <span class="tag">Analytical Thinking</span>
+                <span class="tag">Design Thinking</span>
+                <span class="tag">Time Management</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="skill-box">
+
+            <h3>Learning Interests</h3>
+
+            <div class="skill-tags">
+
+                <span class="tag">Artificial Intelligence</span>
+                <span class="tag">Machine Learning</span>
+                <span class="tag">Data Science</span>
+                <span class="tag">MongoDB</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROJECTS ================= -->
+
+<section id="projects">
+
+    <div class="section-title">
+        <small>My Work</small>
+        <h2>Projects</h2>
+    </div>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+
+            <div class="project-number">
+                PROJECT 01
+            </div>
+
+            <h3>GitWise AI</h3>
+
+            <p>
+                An AI-assisted tool concept designed to help developers
+                understand and manage their GitHub repositories more
+                efficiently.
+            </p>
+
+            <a
+                href="https://github.com/Balayogesh29/cryptocash"
+                target="_blank"
+                class="project-link"
+            >
+                View on GitHub →
+            </a>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="project-number">
+                PROJECT 02
+            </div>
+
+            <h3>Lost & Found Management System</h3>
+
+            <p>
+                A web-based application designed to help report,
+                track and match lost and found items within a campus
+                or community environment.
+            </p>
+
+            <a href="#" class="project-link">
+                Project Details →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CERTIFICATIONS ================= -->
+
+<section id="certifications">
+
+    <div class="section-title">
+
+        <small>Learning Journey</small>
+
+        <h2>Certifications</h2>
+
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <h3>Introduction to Modern AI</h3>
+
+            <p>
+                Cisco Networking Academy — January 2026
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>Introduction to Data Science</h3>
+
+            <p>
+                Cisco Networking Academy — February 2026
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>Life & Employability Skills</h3>
+
+            <p>
+                MB Dost — FutureX Programme,
+                Magic Bus India Foundation
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>MongoDB Database Administration Path</h3>
+
+            <p>
+                SmartBridge — Self-paced
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= EDUCATION ================= -->
+
+<section id="education">
+
+    <div class="section-title">
+
+        <small>Academic Background</small>
+
+        <h2>Education</h2>
+
+    </div>
+
+
+    <div class="education-grid">
+
+        <div class="education-card">
+
+            <div class="year">
+                CURRENTLY PURSUING
+            </div>
+
+            <h3>Master of Computer Applications</h3>
+
+            <p>
+                Dr. G.R. Damodaran College of Science
+            </p>
+
+            <p>
+                CGPA: 8.1
+            </p>
+
+        </div>
+
+
+        <div class="education-card">
+
+            <div class="year">
+                2025
+            </div>
+
+            <h3>Bachelor of Science</h3>
+
+            <p>
+                Computer Science
+            </p>
+
+            <p>
+                Agurchand Manmull Jain College
+            </p>
+
+            <p>
+                CGPA: 7.1
+            </p>
+
+        </div>
+
+
+        <div class="education-card">
+
+            <div class="year">
+                2022
+            </div>
+
+            <h3>Higher Secondary Education</h3>
+
+            <p>
+                RMK Matriculation Higher Secondary School
+            </p>
+
+            <p>
+                CGPA: 7.8
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+
+    <div class="section-title">
+
+        <small>Get In Touch</small>
+
+        <h2>Let's Connect</h2>
+
+    </div>
+
+    <div class="contact-container">
+
+        <p>
+            Interested in AI, machine learning, software development,
+            or building something interesting together?
+            Feel free to connect with me.
+        </p>
+
+        <div class="contact-links">
+
+            <a
+                href="mailto:balayogrsh077@gmail.com"
+                class="contact-link"
+            >
+                Email
+            </a>
+
+            <a
+                href="tel:9360000837"
+                class="contact-link"
+            >
+                Phone
+            </a>
+
+            <a
+                href="https://www.linkedin.com/in/balayogesh-v-4b18b231b"
+                target="_blank"
+                class="contact-link"
+            >
+                LinkedIn
+            </a>
+
+            <a
+                href="https://github.com/Balayogesh29/cryptocash"
+                target="_blank"
+                class="contact-link"
+            >
+                GitHub
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © <span id="year"></span> Balayogesh V.
+    All Rights Reserved.
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    // Automatically update copyright year
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+</script>
+
+</body>
+</html>

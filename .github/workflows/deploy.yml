@@ -1,0 +1,56 @@
+# ============================================================
+# GitHub Actions — Deploy Balayogesh Portfolio to GitHub Pages
+# ============================================================
+# Triggers on every push to the main branch.
+# Deploys only the static frontend (HTML, CSS, JS) to GitHub Pages.
+# The Node.js backend is NOT deployed here — the contact form
+# uses Formspree for GitHub Pages compatibility.
+# ============================================================
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main        # Change to "master" if your default branch is master
+  workflow_dispatch: # Allow manual trigger from the GitHub Actions tab
+
+# Allow writing to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & Deploy Static Site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # 1. Checkout the repository
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Setup GitHub Pages
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # 3. Upload only the static frontend files as a Pages artifact
+      #    Excludes the server/, node_modules/, .env, and other backend files
+      - name: Upload Static Site Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'   # Upload from root (index.html, css/, js/ will be included)
+
+      # 4. Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
