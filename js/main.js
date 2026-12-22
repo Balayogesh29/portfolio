@@ -186,7 +186,7 @@ document.body.style.overflow = 'hidden';
 (function () {
     const el = document.getElementById('typewriter');
     const phrases = [
-        'AI-Assist Developer',
+        'AI & Software Developer',
         'Machine Learning Enthusiast',
         'Python Developer',
         'Problem Solver',
