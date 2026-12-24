@@ -230,83 +230,39 @@ document.body.style.overflow = 'hidden';
 // ---- COPYRIGHT YEAR ----
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// ---- CONTACT FORM (Formspree — works on GitHub Pages static hosting) ----
-// Sign up free at https://formspree.io, create a form, and replace
-// YOUR_FORMSPREE_ID below with your actual form ID (e.g. "xpzgkdqw").
-// -----------------------------------------------------------------------
+// ---- CONTACT FORM (WhatsApp) ----
 (function () {
-    const FORMSPREE_ID = 'YOUR_FORMSPREE_ID'; // ← Replace with your Formspree form ID
+    const form = document.getElementById('contact-form');
+    const note = document.getElementById('form-message');
+    const whatsappNumber = '919360000837';
 
-    const form      = document.getElementById('contact-form');
-    const msgEl     = document.getElementById('form-message');
-    const submitBtn = document.getElementById('form-submit');
+    if (!form) return;
 
-    function setMessage(text, color) {
-        msgEl.textContent = text;
-        msgEl.style.color = color;
-    }
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
 
-    function clearMessage() {
-        msgEl.textContent = '';
-        msgEl.style.color = '';
-    }
-
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        clearMessage();
-
-        const name    = document.getElementById('name').value.trim();
-        const email   = document.getElementById('email').value.trim();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
         const subject = document.getElementById('subject').value.trim();
         const message = document.getElementById('message').value.trim();
 
-        // Simple client-side pre-check
         if (!name || !email || !message) {
-            setMessage('⚠️ Please fill in all required fields.', '#f59e0b');
+            note.textContent = 'Please fill in your name, email and message.';
             return;
         }
 
-        // Update button state
-        submitBtn.disabled = true;
-        const btnSpan = submitBtn.querySelector('span');
-        btnSpan.textContent = 'Sending…';
+        const text = [
+            'Portfolio enquiry',
+            'Name: ' + name,
+            'Email: ' + email,
+            ...(subject ? ['Subject: ' + subject] : []),
+            '',
+            message
+        ].join('\n');
 
-        try {
-            // Build FormData for Formspree (works on any static host)
-            const formData = new FormData();
-            formData.append('name',    name);
-            formData.append('email',   email);
-            formData.append('subject', subject);
-            formData.append('message', message);
-
-            const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-                method:  'POST',
-                headers: { 'Accept': 'application/json' },
-                body:    formData,
-            });
-
-            const data = await res.json();
-
-            if (res.ok) {
-                setMessage("✅ Message sent! I'll get back to you soon.", '#4ade80');
-                form.reset();
-            } else if (res.status === 429) {
-                setMessage('⏳ Too many messages. Please wait a while before trying again.', '#f59e0b');
-            } else if (data.errors) {
-                setMessage('⚠️ ' + data.errors.map(e => e.message).join(' '), '#f59e0b');
-            } else {
-                setMessage('❌ Something went wrong. Please try again.', '#f87171');
-            }
-
-
-        } catch (err) {
-            console.error('[Contact Form] Network error:', err);
-            setMessage('❌ Network error. Please check your connection and try again.', '#f87171');
-        } finally {
-            submitBtn.disabled = false;
-            btnSpan.textContent = 'Send Message';
-            setTimeout(clearMessage, 6000);
-        }
+        const url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(text);
+        note.textContent = 'WhatsApp will open. Press Send there to deliver your message.';
+        window.location.href = url;
     });
 })();
 
