@@ -904,7 +904,7 @@
         <div class="contact-links">
 
             <a
-                href="mailto:balayogrsh077@gmail.com"
+                href="mailto:balayogesh.2275@gmail.com"
                 class="contact-link"
             >
                 Email
