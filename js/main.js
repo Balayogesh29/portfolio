@@ -230,42 +230,6 @@ document.body.style.overflow = 'hidden';
 // ---- COPYRIGHT YEAR ----
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// ---- CONTACT FORM (WhatsApp) ----
-(function () {
-    const form = document.getElementById('contact-form');
-    const note = document.getElementById('form-message');
-    const whatsappNumber = '919360000837';
-
-    if (!form) return;
-
-    form.addEventListener('submit', function (event) {
-        event.preventDefault();
-
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const subject = document.getElementById('subject').value.trim();
-        const message = document.getElementById('message').value.trim();
-
-        if (!name || !email || !message) {
-            note.textContent = 'Please fill in your name, email and message.';
-            return;
-        }
-
-        const text = [
-            'Portfolio enquiry',
-            'Name: ' + name,
-            'Email: ' + email,
-            ...(subject ? ['Subject: ' + subject] : []),
-            '',
-            message
-        ].join('\n');
-
-        const url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(text);
-        note.textContent = 'WhatsApp will open. Press Send there to deliver your message.';
-        window.location.href = url;
-    });
-})();
-
 // ---- SKILL TAGS HOVER RIPPLE ----
 document.querySelectorAll('.tag').forEach(tag => {
     tag.addEventListener('click', function (e) {
